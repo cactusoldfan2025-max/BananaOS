@@ -36,7 +36,7 @@ DESKTOP_BIN="$BUILD_DIR/desktop/banana-desktop"
 mkdir -p "$DOWNLOAD_DIR" "$BUILD_DIR/sources"
 if [ ! -f "$BUSYBOX_TARBALL" ]; then
     curl --fail --location --retry 3 \
-        "https://busybox.net/downloads/busybox-$BUSYBOX_VERSION.tar.bz2" \
+        "https://sources.buildroot.net/busybox/busybox-$BUSYBOX_VERSION.tar.bz2" \
         --output "$BUSYBOX_DOWNLOAD_TMP"
     mv "$BUSYBOX_DOWNLOAD_TMP" "$BUSYBOX_TARBALL"
 fi
