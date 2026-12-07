@@ -52,7 +52,8 @@ elif ! grep -q '^CONFIG_STATIC=y$' "$SOURCE_DIR/.config"; then
     printf '%s\n' "BusyBox configuration does not expose CONFIG_STATIC." >&2
     exit 1
 fi
-make -C "$SOURCE_DIR" -j"$JOBS" CC=musl-gcc
+make -C "$SOURCE_DIR" -j"$JOBS" \
+    CC="musl-gcc -idirafter /usr/include -idirafter /usr/include/x86_64-linux-gnu"
 
 rm -rf "$ROOTFS_DIR"
 mkdir -p "$ROOTFS_DIR/bin" "$ROOTFS_DIR/sbin" "$ROOTFS_DIR/etc" \
