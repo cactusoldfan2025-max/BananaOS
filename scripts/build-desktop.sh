@@ -15,7 +15,10 @@ if ! command -v musl-gcc >/dev/null 2>&1; then
 fi
 
 mkdir -p "$BUILD_DIR/desktop"
+# musl-gcc omits Ubuntu's Linux UAPI include directories from its default sysroot.
 musl-gcc -std=c11 -O2 -Wall -Wextra -static \
+    -idirafter /usr/include \
+    -idirafter /usr/include/x86_64-linux-gnu \
     "$ROOT/desktop/banana-desktop.c" -lm \
     -o "$BUILD_DIR/desktop/banana-desktop"
 printf 'Built native bananaOS framebuffer desktop\n'
