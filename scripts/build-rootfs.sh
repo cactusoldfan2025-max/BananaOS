@@ -52,6 +52,10 @@ elif ! grep -q '^CONFIG_STATIC=y$' "$SOURCE_DIR/.config"; then
     printf '%s\n' "BusyBox configuration does not expose CONFIG_STATIC." >&2
     exit 1
 fi
+# The unused legacy traffic-control applet expects CBQ UAPI definitions removed from recent headers.
+if grep -q '^CONFIG_TC=y$' "$SOURCE_DIR/.config"; then
+    sed -i 's/^CONFIG_TC=y$/# CONFIG_TC is not set/' "$SOURCE_DIR/.config"
+fi
 make -C "$SOURCE_DIR" -j"$JOBS" \
     CC="musl-gcc -idirafter /usr/include -idirafter /usr/include/x86_64-linux-gnu"
 
