@@ -1,0 +1,37 @@
+name: Build bananaOS ISO
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build x86_64 ISO
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            bc bison build-essential bzip2 cpio curl fakeroot flex \
+            grub-common grub-pc-bin libelf-dev libssl-dev mtools \
+            musl-tools perl tar xorriso xz-utils
+
+      - name: Build ISO
+        run: ./build.sh
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bananaOS-x86_64
+          path: dist/bananaOS-x86_64.iso
+          if-no-files-found: error
