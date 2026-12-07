@@ -35,8 +35,8 @@ On an x86_64 Linux build host, install the tools used by the build scripts:
 ```sh
 sudo apt-get update
 sudo apt-get install -y build-essential bc bison flex libssl-dev libelf-dev \
-  musl-tools cpio fakeroot xz-utils bzip2 curl tar perl grub-pc-bin \
-  grub-common xorriso mtools
+  linux-libc-dev musl-tools cpio fakeroot xz-utils bzip2 curl tar perl \
+  grub-pc-bin grub-common xorriso mtools
 ```
 
 Then build the ISO:
